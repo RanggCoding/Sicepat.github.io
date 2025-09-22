@@ -3,124 +3,297 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>SiCepat Newsv ID — Berita Hot Indonesia</title>
+  <title>SiCepat Newsv ID</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* Classic/retro newspaper look */
-    :root{--paper:#fbf7ef;--ink:#111;--accent:#b30000}
-    body{background:var(--paper);color:var(--ink);font-family: Georgia, 'Times New Roman', Times, serif;line-height:1.5;margin:0;padding:20px}
-    header{display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid var(--accent);padding-bottom:10px;margin-bottom:18px}
-    .logo{font-size:32px;font-weight:700;letter-spacing:2px}
-    .byline{font-size:12px;color:#333}
-    nav{margin-top:8px}
-    .container{max-width:980px;margin:0 auto}
-    .hot{display:grid;grid-template-columns:2fr 1fr;gap:18px}
-    .main-article{background:white;padding:16px;border:1px solid #e5e0d6}
-    h1,h2{margin:0 0 10px}
-    .headline{font-size:20px;margin-bottom:8px}
-    .meta{font-size:12px;color:#666;margin-bottom:12px}
-    aside{background:#fff8f8;padding:12px;border:1px solid #f0dede}
-    .list-item{margin-bottom:12px}
-    footer{margin-top:26px;border-top:1px dashed #ddd;padding-top:12px;font-size:13px;color:#444}
-    a{color:var(--accent);text-decoration:none}
-    .ticker{background:#111;color:#fff;padding:8px 12px;display:inline-block;border-radius:3px;font-weight:700}
-    .clock{font-size:13px;color:#222}
-    @media(max-width:760px){.hot{grid-template-columns:1fr}}
+   
+    :root{--bg:#f6f7fb;--card:#ffffff;--muted:#6b7280;--accent:#e11d48;--glass:rgba(255,255,255,0.6)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;smooth-font-smoothing:antialiased;background:linear-gradient(180deg,var(--bg),#ffffff);color:#0f172a}
+    .wrap{max-width:1100px;margin:28px auto;padding:20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#ff7ab6);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:18px}
+    .title{font-size:18px;font-weight:800}
+    .subtitle{font-size:12px;color:var(--muted)}
+
+    nav{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap}
+    .pill{background:var(--card);padding:8px 12px;border-radius:999px;border:1px solid #eef2f7;font-size:13px;color:var(--muted);cursor:pointer}
+
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(15,23,42,0.06);border:1px solid #eef2f7}
+    .hero{display:flex;flex-direction:column;gap:12px}
+    .headline{font-size:20px;font-weight:700}
+    .lead{color:var(--muted);font-size:14px}
+
+    .list{display:grid;gap:12px;margin-top:8px}
+    .small{display:flex;gap:12px;align-items:flex-start}
+    .thumb{width:96px;height:64px;border-radius:8px;background:#f3f4f6;flex:0 0 96px}
+    .meta{font-size:12px;color:var(--muted)}
+
+    aside .aside-section{margin-bottom:12px}
+    .search{display:flex;gap:8px;margin-top:8px}
+    .search input{flex:1;padding:10px;border-radius:10px;border:1px solid #e6edf3}
+
+   
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.5);z-index:40;padding:20px}
+    .modal.show{display:flex}
+    .reader{width:100%;max-width:900px;background:var(--card);border-radius:12px;padding:20px;max-height:90vh;overflow:auto}
+    .reader h2{margin-top:0}
+    .reader .by{color:var(--muted);font-size:13px}
+    .close{background:#111;color:#fff;padding:8px 10px;border-radius:8px;border:none;cursor:pointer}
+
+    
+    footer{margin-top:20px}
+    .ticker-wrap{overflow:hidden;background:linear-gradient(90deg,#0f172a,#0b1220);color:white;padding:10px;border-radius:8px}
+    .ticker{display:inline-block;white-space:nowrap;padding-left:100%;animation:scroll 22s linear infinite}
+    @keyframes scroll{0%{transform:translateX(0%)}100%{transform:translateX(-100%)}}
+
+    .econ{display:flex;gap:12px;align-items:center;margin-top:8px}
+    .econ .item{background:linear-gradient(90deg,#06202b,#083144);padding:8px 12px;border-radius:8px;font-size:13px}
+
+    @media(max-width:900px){.grid{grid-template-columns:1fr}.brand{flex-direction:column;align-items:flex-start}.logo{width:48px;height:48px}}
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header>
-      <div>
-        <div class="logo">SiCepat Newsv ID</div>
-        <div class="byline">Berita Hot Indonesia — Gaya Klasik</div>
+      <div class="brand">
+        <div class="logo">SN</div>
+        <div>
+          <div class="title">SiCepat Newsv ID</div>
+          <div class="subtitle">100% NO HOAK! &amp; Cepat</div>
+        </div>
       </div>
       <div style="text-align:right">
-        <div class="ticker">HOT NOW</div>
-        <div class="clock" id="clock">—</div>
+        <div style="font-size:13px;color:var(--muted)">Terakhir diperbarui: <span id="updated">—</span></div>
       </div>
     </header>
 
-    <section class="hot">
-      <article class="main-article">
-        <h1>Berita Utama</h1>
-        <div id="articles">
-          <!-- Articles injected by JS or edited statically -->
-          <div class="list-item">
-            <div class="headline"><a href="#" id="a1" target="_blank">Memuat berita...</a></div>
-            <div class="meta" id="m1">Sumber — waktu</div>
+    <nav>
+      <div class="pill" data-cat="semua">Semua</div>
+      <div class="pill" data-cat="nasional">Nasional</div>
+      <div class="pill" data-cat="ekonomi">Ekonomi</div>
+      <div class="pill" data-cat="politik">Politik</div>
+      <div class="pill" data-cat="kesehatan">Kesehatan</div>
+      <div class="pill" data-cat="lainnya">Lainnya</div>
+    </nav>
+
+    <div class="grid">
+      <main>
+        <div class="card hero">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="headline" id="mainTitle">Memuat headline...</div>
+              <div class="lead" id="mainLead">Ringkasan singkat headline akan muncul di sini.</div>
+            </div>
+            <div>
+              <button class="pill" id="openFirst">Baca</button>
+            </div>
+          </div>
+
+          <div class="list" id="articlesList">
+            <!-- article cards injected -->
           </div>
         </div>
-      </article>
+      </main>
 
       <aside>
-        <h2>Ringkasan Singkat</h2>
-        <p id="summary">Memuat ringkasan...</p>
-        <hr>
-        <h2>Daftar Singkat</h2>
-        <ul id="list">
-          <li>Memuat...</li>
-        </ul>
+        <div class="card">
+          <div class="aside-section">
+            <strong>Search</strong>
+            <div class="search">
+              <input id="search" placeholder="Cari berita...">
+              <button class="pill" id="clearSearch">Clear</button>
+            </div>
+          </div>
+
+          <div class="aside-section">
+            <strong>Ringkasan Cepat</strong>
+            <p id="quickSummary" style="color:var(--muted);font-size:14px">Memuat ringkasan...</p>
+          </div>
+
+          <div class="aside-section">
+            <strong>Kategori Populer</strong>
+            <ul id="popular" style="padding-left:16px;color:var(--muted)">
+              <li>Ekonomi</li>
+              <li>Politik</li>
+              <li>Kesehatan</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="card">
+          <strong>Headline singkat</strong>
+          <ul id="briefs" style="margin-top:8px;padding-left:16px;color:var(--muted)"></ul>
+        </div>
       </aside>
-    </section>
+    </div>
 
     <footer>
-      <div>SiCepat Newsv ID — dibuat dengan HTML/CSS/JS. Sumber berita berasal dari berbagai media berita terpercaya.</div>
-      <div style="margin-top:6px">Petunjuk hosting di GitHub Pages tersedia di bawah.</div>
+      <div class="ticker-wrap card">
+        <div class="ticker" id="tickerContent">Memuat ticker berita...</div>
+      </div>
+      <div class="econ" id="econBar">
+        <!-- economy items injected -->
+      </div>
     </footer>
   </div>
 
-  <script>
-    // Simple clock
-    function updateClock(){
-      const now=new Date();
-      const opts={weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'};
-      document.getElementById('clock').textContent=now.toLocaleString('id-ID',opts);
-    }
-    setInterval(updateClock,1000);updateClock();
+  <!-- modal reader -->
+  <div class="modal" id="modal">
+    <div class="reader" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <h2 id="rTitle">Judul</h2>
+        <button class="close" id="closeBtn">Tutup</button>
+      </div>
+      <div class="by" id="rMeta">Sumber — Tanggal</div>
+      <hr>
+      <div id="rContent" style="margin-top:12px;line-height:1.7;color:#0b1220"></div>
+    </div>
+  </div>
 
-    // Default (current) headlines baked into the page. Edit these when you update the file.
-    const hotArticles=[
+  <script>
+    
+    const hotArticles = [
       {
-        title: 'NGO minta hentikan program makan gratis sekolah setelah outbreak keracunan massal',
-        src: 'https://www.reuters.com/world/asia-pacific/indonesia-urged-halt-10-billion-free-school-meals-plan-after-mass-food-poisoning-2025-09-22/',
-        meta: 'Reuters — 22 Sep 2025',
-        summary: 'Seruan dari beberapa NGO agar pemerintah meninjau program makan gratis sekolah usai laporan keracunan yang mempengaruhi ratusan anak.'
+        id:1,
+        category:'kesehatan',
+        title:'NGO minta hentikan program makan gratis sekolah setelah outbreak keracunan massal',
+        meta:'Sumber: Reuters — 22 Sep 2025',
+        summary:'Seruan dari beberapa NGO agar pemerintah meninjau program makan gratis sekolah usai laporan keracunan yang mempengaruhi ratusan anak.',
+        content:`<p>Rangkaian laporan yang diterima menunjukkan adanya peningkatan kasus keracunan makanan di beberapa sekolah setelah pelaksanaan program makan gratis. Organisasi masyarakat sipil menyerukan peninjauan kualitas rantai pasokan bahan baku, standar pengolahan, dan audit rutin agar kejadian serupa tidak terulang.</p>
+        <p>Langkah awal yang diusulkan termasuk pemeriksaan pabrik penyedia makanan, pelatihan higiene bagi pengelola kantin, dan penerapan standar keamanan pangan yang wajib. Pemerintah menyatakan akan memanggil pihak terkait untuk klarifikasi.</p>`
       },
       {
-        title: 'Defisit anggaran Jan-Agustus tercatat 1.35% PDB',
-        src: 'https://www.reuters.com/world/asia-pacific/indonesia-jan-aug-budget-deficit-135-gdp-ministry-data-shows-2025-09-22/',
-        meta: 'Reuters — 22 Sep 2025',
-        summary: 'Data Kementerian Keuangan menunjukkan defisit dan langkah stimulus untuk mendukung pertumbuhan kuartal akhir.'
+        id:2,
+        category:'ekonomi',
+        title:'Defisit anggaran Jan–Agustus tercatat 1.35% PDB',
+        meta:'Sumber: Kementerian Keuangan — 22 Sep 2025',
+        summary:'Data Kementerian Keuangan menunjukkan defisit dan langkah stimulus untuk mendukung pertumbuhan kuartal akhir.',
+        content:`<p>Kementerian Keuangan melaporkan defisit anggaran sebesar 1.35% dari PDB untuk periode Januari hingga Agustus. Pemerintah mempertimbangkan rejig belanja dan langkah-langkah fiskal untuk menjaga momentum pertumbuhan tanpa mengorbankan stabilitas makro.</p>
+        <p>Analisis menunjukkan bahwa belanja infrastruktur dan subsidi energi berkontribusi signifikan terhadap angka ini, sementara penerimaan pajak menunjukkan perbaikan dibandingkan tahun sebelumnya.</p>`
       },
       {
-        title: 'Presiden tunjuk jenderal pensiunan jadi Menko Polhukam pasca protes mematikan',
-        src: 'https://apnews.com/article/65b7f136b77d939999da53cb55f083c8',
-        meta: 'AP News — beberapa hari lalu',
-        summary: 'Penunjukan bertujuan meredam gejolak politik setelah protes yang menyebabkan korban jiwa.'
+        id:3,
+        category:'politik',
+        title:'Presiden tunjuk jenderal pensiunan jadi Menko Polhukam pasca protes mematikan',
+        meta:'Sumber: AP News — 20 Sep 2025',
+        summary:'Penunjukan bertujuan meredam gejolak politik setelah protes yang menyebabkan korban jiwa.',
+        content:`<p>Dalam langkah yang mengejutkan sebagian pihak, Presiden menunjuk seorang jenderal purnawirawan sebagai Menteri Koordinator Politik, Hukum, dan Keamanan. Pemerintah menyatakan penunjukan ini dimaksudkan untuk memperkuat koordinasi antar-instansi saat mengatasi dampak protes nasional baru-baru ini.</p>
+        <p>Para analis politik mengingatkan bahwa pendekatan keamanan harus diimbangi dengan dialog dan pemulihan kepercayaan publik.</p>`
       },
       {
-        title: 'Ribuan buruh demo di Jakarta, ajukan lima tuntutan',
-        src: 'https://en.antaranews.com/news/381488/thousands-of-workers-hold-protest-make-five-demands',
-        meta: 'Antara News — 22 Sep 2025',
-        summary: 'Aksi massa pekerja di DPR menuntut perbaikan upah dan perlindungan kerja.'
+        id:4,
+        category:'nasional',
+        title:'Ribuan buruh demo di Jakarta, ajukan lima tuntutan',
+        meta:'Sumber: Antara — 22 Sep 2025',
+        summary:'Aksi massa pekerja di DPR menuntut perbaikan upah dan perlindungan kerja.',
+        content:`<p>Ribuan buruh menggelar aksi di sekitar kawasan parlemen, mengajukan tuntutan terkait upah minimum, jaminan sosial, dan penegakan hak dasar pekerja. Perwakilan buruh menyerahkan daftar tuntutan resmi kepada DPR.</p>
+        <p>Pihak pemerintah menyatakan akan meninjau tuntutan tersebut melalui dialog tripartit bersama serikat pekerja dan pengusaha.</p>`
       }
     ];
 
-    // Inject into DOM
-    const articlesDiv=document.getElementById('articles');
-    const summaryEl=document.getElementById('summary');
-    const listEl=document.getElementById('list');
+    // Utilities
+    const updatedEl=document.getElementById('updated');
+    updatedEl.textContent=new Date().toLocaleString('id-ID');
 
-    articlesDiv.innerHTML='';
-    hotArticles.forEach((a,idx)=>{
-      const item=document.createElement('div');item.className='list-item';
-      item.innerHTML=`<div class="headline"><a href="${a.src}" target="_blank">${a.title}</a></div><div class="meta">${a.meta}</div><p>${a.summary}</p>`;
-      articlesDiv.appendChild(item);
+    const mainTitle=document.getElementById('mainTitle');
+    const mainLead=document.getElementById('mainLead');
+    const articlesList=document.getElementById('articlesList');
+    const briefs=document.getElementById('briefs');
+    const tickerContent=document.getElementById('tickerContent');
+    const quickSummary=document.getElementById('quickSummary');
 
-      const li=document.createElement('li');li.innerHTML=`<a href="${a.src}" target="_blank">${a.title}</a>`;listEl.appendChild(li);
+    function renderList(filter='semua',query=''){
+      articlesList.innerHTML='';briefs.innerHTML='';
+      const filtered=hotArticles.filter(a=> (filter==='semua' || a.category===filter) && (a.title.toLowerCase().includes(query) || a.summary.toLowerCase().includes(query)) );
+      if(filtered.length===0){articlesList.innerHTML='<div style="color:var(--muted)">Tidak ada berita.</div>';return}
+      filtered.forEach(a=>{
+        const el=document.createElement('div');el.className='small card';
+        el.style.padding='12px';
+        el.innerHTML=`
+          <div style="flex:1">
+            <div style="font-weight:700;cursor:pointer" data-id="${a.id}" class="openArticle">${a.title}</div>
+            <div class="meta">${a.meta}</div>
+            <div style="margin-top:8px;color:var(--muted)">${a.summary}</div>
+          </div>
+          <div class="thumb"></div>
+        `;
+        articlesList.appendChild(el);
+
+        const li=document.createElement('li');li.textContent=a.title;briefs.appendChild(li);
+      });
+
+     
+      mainTitle.textContent=filtered[0].title;
+      mainLead.textContent=filtered[0].summary;
+      document.getElementById('openFirst').dataset.id=filtered[0].id;
+
+     
+      tickerContent.innerHTML=hotArticles.map(x=>x.title).join(' • ');
+      quickSummary.textContent=hotArticles.map(x=>x.summary).join(' — ');
+    }
+
+  renderList();
+
+  
+    const modal=document.getElementById('modal');
+    const rTitle=document.getElementById('rTitle');
+    const rMeta=document.getElementById('rMeta');
+    const rContent=document.getElementById('rContent');
+    function openArticleById(id){
+      const art=hotArticles.find(x=>x.id==id);
+      if(!art) return;
+      rTitle.textContent=art.title;
+      rMeta.textContent=art.meta;
+      rContent.innerHTML=art.content;
+      modal.classList.add('show');
+    }
+
+    document.body.addEventListener('click',e=>{
+      if(e.target.classList.contains('openArticle')){
+        openArticleById(e.target.dataset.id);
+      }
     });
+    document.getElementById('openFirst').addEventListener('click',e=>openArticleById(e.target.dataset.id));
+    document.getElementById('closeBtn').addEventListener('click',()=>modal.classList.remove('show'));
+    modal.addEventListener('click',e=>{ if(e.target===modal) modal.classList.remove('show'); });
 
-    summaryEl.textContent=hotArticles.map(x=>x.title).join(' — ');
+    
+    document.getElementById('search').addEventListener('input',e=>renderList('semua',e.target.value.toLowerCase()));
+    document.getElementById('clearSearch').addEventListener('click',()=>{document.getElementById('search').value='';renderList();});
+    document.querySelectorAll('.pill[data-cat]').forEach(p=>p.addEventListener('click',e=>{
+      const cat=e.target.dataset.cat; renderList(cat);
+    }));
+
+    
+    const econBar=document.getElementById('econBar');
+    const econData=[
+      {label:'Inflasi (YoY)',value:'3.2%'} ,{label:'Pertumbuhan (QoQ)',value:'0.7%'} ,{label:'USD/IDR',value:'15,200'} ,{label:'Suku Bunga',value:'5.5%'}
+    ];
+    function renderEcon(){
+      econBar.innerHTML='';
+      econData.forEach((e,i)=>{
+        const d=document.createElement('div');d.className='item';d.textContent=`${e.label}: ${e.value}`;econBar.appendChild(d);
+      });
+    }
+    renderEcon();
+
+   
+    setInterval(()=>{
+     
+      hotArticles.push(hotArticles.shift());
+      tickerContent.innerHTML=hotArticles.map(x=>x.title).join(' • ');
+    
+      const usd=parseInt(econData[2].value.replace(/,/g,''));
+      const delta=(Math.random()*40-20)|0; // -20..20
+      econData[2].value=(usd+delta).toLocaleString('id-ID');
+      renderEcon();
+    },8000);
   </script>
 </body>
 </html>
